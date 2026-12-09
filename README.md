@@ -13,25 +13,6 @@ A web-based non-invasive diabetes screening application that combines IoT breath
 
 ## Tech Stack
 
-- **Frontend**: HTML5, CSS3, Vanilla JavaScript (ES Modules)
-- **Icons & Fonts**: Lucide Icons, Google Fonts (`Inter`, `Outfit`)
+- **Frontend**: HTML5, CSS3, Javascript
 - **Backend / Auth / DB**: Firebase Authentication & Cloud Firestore
 - **IoT Integration**: ESP32 + Blynk Cloud REST API
-
-## Local Setup
-
-1. Clone this repository:
-   ```bash
-   git clone https://github.com/AaryanVitalkar/Diabetes-and-CKD-Detection.git
-   cd Diabetes-and-CKD-Detection
-   ```
-2. Copy the example configuration files and add your own credentials:
-   - Copy `config.example.js` to `config.js` and enter your Blynk Auth Token.
-   - Copy `firebase-config.example.js` to `firebase-config.js` and enter your Firebase project configuration.
-3. Serve the folder using any local static server (required for ES modules), for example:
-   ```bash
-   npx serve .
-   ```
-   or VS Code Live Server, and open it in your browser.
-
-> **Disclaimer**: Research prototype for screening demonstration purposes only. Not intended to replace standard clinical blood glucose or HbA1c diagnostic testing.
