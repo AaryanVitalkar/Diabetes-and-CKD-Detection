@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Smart Non-Invasive Diabetes Detection System using Breath Acetone Analysis and Machine Learning for painless, real-time diabetes screening." />
+  <title>Smart Non-Invasive Diabetes Detection System | Breath Analysis &amp; ML</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="favicon.svg" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+  <link rel="stylesheet" href="styles.css?v=9" />
+</head>
+<body>
+  <!-- ═══════════════════════════════════════════
+       NAVIGATION BAR
+  ════════════════════════════════════════════ -->
+  <nav id="main-nav" class="navbar">
+    <div class="nav-container">
+      <a href="#" class="nav-logo" data-page="home">
+        <span class="logo-icon"><i data-lucide="activity"></i></span>
+        <span class="logo-text">BreathSense<span class="logo-accent">AI</span></span>
+      </a>
+
+      <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle menu">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+      <!-- Pre-login nav links -->
+      <ul id="nav-links" class="nav-links">
+        <li><a href="#" class="nav-link active" data-page="home"><i data-lucide="home" class="nav-icon"></i>Home</a></li>
+      </ul>
+
+      <!-- Post-login nav links (hidden by default) -->
+      <ul id="nav-links-auth" class="nav-links" style="display: none;">
+        <li><a href="#" class="nav-link active" data-page="dashboard"><i data-lucide="layout-dashboard" class="nav-icon"></i>Dashboard</a></li>
+        <li><a href="#" class="nav-link" data-page="checkup"><i data-lucide="stethoscope" class="nav-icon"></i>Check Up</a></li>
+        <li><a href="#" class="nav-link" data-page="patient-data"><i data-lucide="user-cog" class="nav-icon"></i>My Profile</a></li>
+        <li><a href="#" class="nav-link" data-page="history"><i data-lucide="history" class="nav-icon"></i>History</a></li>
+        <li><a href="#" class="nav-link" data-page="diet"><i data-lucide="apple" class="nav-icon"></i>Diet</a></li>
+        <li><a href="#" class="nav-link nav-link-logout" id="logout-btn"><i data-lucide="log-out" class="nav-icon"></i>Logout</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- ═══════════════════════════════════════════
+       PAGE: HOME (Login / Register - Pre Auth)
+  ════════════════════════════════════════════ -->
+  <main id="page-home" class="page active">
+    <section class="home-auth-section">
+      <div class="home-auth-bg-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+      </div>
+
+      <div class="container home-auth-container">
+        <!-- Left side: Branding -->
+        <div class="home-auth-branding anim-fade-up">
+          <div class="breath-animation home-breath">
+            <div class="breath-ring ring-1"></div>
+            <div class="breath-ring ring-2"></div>
+            <div class="breath-ring ring-3"></div>
+            <div class="breath-core"><i data-lucide="heart-pulse"></i></div>
+          </div>
+          <h1>BreathSense<span class="text-accent">AI</span></h1>
+          <p class="home-auth-tagline">Smart Non-Invasive Diabetes Detection<br />Through Breath Analysis</p>
+          <div class="home-auth-badges">
+            <span class="mini-badge"><i data-lucide="shield-check"></i> Non-Invasive</span>
+            <span class="mini-badge"><i data-lucide="zap"></i> Real-Time</span>
+            <span class="mini-badge"><i data-lucide="brain-circuit"></i> ML Powered</span>
+          </div>
+        </div>
+
+        <!-- Right side: Auth Card -->
+        <div class="home-auth-card anim-fade-up" style="--delay: 0.2s">
+          <!-- Tab Switcher -->
+          <div class="auth-tabs" id="auth-tabs">
+            <button class="auth-tab active" data-auth-tab="login">Login</button>
+            <button class="auth-tab" data-auth-tab="register">Create Account</button>
+            <div class="auth-tab-indicator" id="auth-tab-indicator"></div>
+          </div>
+
+          <!-- Login Form -->
+          <div class="auth-form-container active" id="auth-login-form">
+            <div class="auth-form-header">
+              <h2><i data-lucide="log-in"></i> Welcome Back</h2>
+              <p>Please login to your Account</p>
+            </div>
+            <form id="login-form" autocomplete="off" novalidate>
+              <div class="form-group">
+                <label for="login-email"><i data-lucide="mail"></i> Email / User ID</label>
+                <input type="email" id="login-email" name="email" placeholder="you@example.com" required />
+              </div>
+              <div class="form-group">
+                <label for="login-password"><i data-lucide="lock"></i> Password</label>
+                <div class="password-wrapper">
+                  <input type="password" id="login-password" name="password" placeholder="Enter your password" required />
+                  <button type="button" class="toggle-password" data-target="login-password" aria-label="Toggle password visibility">
+                    <i data-lucide="eye"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="form-row-between">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="login-remember" /> Remember me
+                </label>
+                <a href="#" class="forgot-link">Forgot Password?</a>
+              </div>
+              <button type="submit" class="btn btn-primary btn-lg btn-full" id="login-submit-btn">
+                <i data-lucide="arrow-right-circle"></i> Login
+              </button>
+            </form>
+          </div>
+
+          <!-- Register Form -->
+          <div class="auth-form-container" id="auth-register-form">
+            <div class="auth-form-header">
+              <h2><i data-lucide="user-plus"></i> Create Account</h2>
+              <p>Register as a new patient</p>
+            </div>
+            <form id="register-form" class="register-form" autocomplete="off" novalidate>
+              <div class="form-grid-two compact">
+                <div class="form-group">
+                  <label for="reg-first-name"><i data-lucide="user"></i> First Name</label>
+                  <input type="text" id="reg-first-name" name="firstName" placeholder="e.g. Aaryan" required />
+                </div>
+                <div class="form-group">
+                  <label for="reg-last-name"><i data-lucide="user"></i> Last Name</label>
+                  <input type="text" id="reg-last-name" name="lastName" placeholder="e.g. Sharma" required />
+                </div>
+                <div class="form-group">
+                  <label for="reg-dob"><i data-lucide="calendar"></i> Date of Birth</label>
+                  <input type="date" id="reg-dob" name="dob" required />
+                </div>
+                <div class="form-group">
+                  <label for="reg-contact"><i data-lucide="phone"></i> Contact Number</label>
+                  <input type="tel" id="reg-contact" name="contact" placeholder="+91 XXXXX XXXXX" required />
+                </div>
+                <div class="form-group full-width">
+                  <label for="reg-address"><i data-lucide="map-pin"></i> Address</label>
+                  <textarea id="reg-address" name="address" rows="2" placeholder="Street, City, State, PIN" required></textarea>
+                </div>
+                <div class="form-group">
+                  <label for="reg-email"><i data-lucide="mail"></i> Email ID</label>
+                  <input type="email" id="reg-email" name="email" placeholder="you@example.com" required />
+                </div>
+                <div class="form-group">
+                  <label for="reg-blood-group"><i data-lucide="droplets"></i> Blood Group</label>
+                  <select id="reg-blood-group" name="bloodGroup" required>
+                    <option value="" disabled selected>Select Blood Group</option>
+                    <option value="A+">A+</option>
+                    <option value="A-">A-</option>
+                    <option value="B+">B+</option>
+                    <option value="B-">B-</option>
+                    <option value="AB+">AB+</option>
+                    <option value="AB-">AB-</option>
+                    <option value="O+">O+</option>
+                    <option value="O-">O-</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="reg-emergency-name"><i data-lucide="user-check"></i> Emergency Contact Name</label>
+                  <input type="text" id="reg-emergency-name" name="emergencyName" placeholder="e.g. Parent / Guardian" required />
+                </div>
+                <div class="form-group">
+                  <label for="reg-emergency-phone"><i data-lucide="phone-call"></i> Emergency Contact Number</label>
+                  <input type="tel" id="reg-emergency-phone" name="emergencyPhone" placeholder="+91 XXXXX XXXXX" required />
+                </div>
+                <div class="form-group">
+                  <label for="reg-password"><i data-lucide="lock"></i> Password</label>
+                  <div class="password-wrapper">
+                    <input type="password" id="reg-password" name="password" placeholder="Create a strong password" required />
+                    <button type="button" class="toggle-password" data-target="reg-password" aria-label="Toggle password visibility">
+                      <i data-lucide="eye"></i>
+                    </button>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="reg-confirm-password"><i data-lucide="lock"></i> Confirm Password</label>
+                  <div class="password-wrapper">
+                    <input type="password" id="reg-confirm-password" name="confirmPassword" placeholder="Re-enter your password" required />
+                    <button type="button" class="toggle-password" data-target="reg-confirm-password" aria-label="Toggle password visibility">
+                      <i data-lucide="eye"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-lg btn-full" id="register-submit-btn">
+                <i data-lucide="check-circle-2"></i> Register Patient
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ═══════════════════════════════════════════
+       PAGE: DASHBOARD (Post-Login)
+  ════════════════════════════════════════════ -->
+  <main id="page-dashboard" class="page">
+    <section class="dashboard-section">
+      <div class="container">
+        <!-- Welcome Banner -->
+        <div class="dashboard-welcome anim-fade-up">
+          <div class="welcome-content">
+            <span class="welcome-greeting" id="welcome-time-greeting">Good Morning</span>
+            <h1>Welcome back, <span class="text-accent" id="dashboard-patient-name">Patient</span></h1>
+            <p>Your health dashboard is ready. Quick access to all features below.</p>
+          </div>
+          <div class="welcome-illustration">
+            <div class="breath-animation small-breath">
+              <div class="breath-ring ring-1"></div>
+              <div class="breath-ring ring-2"></div>
+              <div class="breath-ring ring-3"></div>
+              <div class="breath-core"><i data-lucide="heart-pulse"></i></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="dashboard-stats anim-fade-up" style="--delay: 0.15s">
+          <div class="stat-card">
+            <div class="stat-card-icon"><i data-lucide="clipboard-check"></i></div>
+            <div class="stat-card-info">
+              <span class="stat-card-number" id="stat-total-checkups">0</span>
+              <span class="stat-card-label">Total Checkups</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-icon healthy"><i data-lucide="shield-check"></i></div>
+            <div class="stat-card-info">
+              <span class="stat-card-number" id="stat-healthy-count">0</span>
+              <span class="stat-card-label">Healthy Results</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-icon alert"><i data-lucide="alert-triangle"></i></div>
+            <div class="stat-card-info">
+              <span class="stat-card-number" id="stat-risk-count">0</span>
+              <span class="stat-card-label">Risk Detected</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-icon recent"><i data-lucide="calendar-check"></i></div>
+            <div class="stat-card-info">
+              <span class="stat-card-number" id="stat-last-checkup">—</span>
+              <span class="stat-card-label">Last Checkup</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Action Cards -->
+        <div class="dashboard-actions anim-fade-up" style="--delay: 0.3s">
+          <div class="action-card" data-navigate="checkup" id="action-checkup">
+            <div class="action-card-icon"><i data-lucide="stethoscope"></i></div>
+            <h3>New Check Up</h3>
+            <p>Run a non-invasive diabetes screening using breath analysis</p>
+            <span class="action-card-arrow"><i data-lucide="arrow-right"></i></span>
+          </div>
+          <div class="action-card" data-navigate="patient-data" id="action-profile">
+            <div class="action-card-icon"><i data-lucide="user-cog"></i></div>
+            <h3>My Profile</h3>
+            <p>View and manage your personal health information</p>
+            <span class="action-card-arrow"><i data-lucide="arrow-right"></i></span>
+          </div>
+          <div class="action-card" data-navigate="history" id="action-history">
+            <div class="action-card-icon"><i data-lucide="history"></i></div>
+            <h3>Checkup History</h3>
+            <p>Review past screenings, results, and health trends</p>
+            <span class="action-card-arrow"><i data-lucide="arrow-right"></i></span>
+          </div>
+          <div class="action-card" data-navigate="diet" id="action-diet">
+            <div class="action-card-icon"><i data-lucide="apple"></i></div>
+            <h3>Diet &amp; Precautions</h3>
+            <p>Personalized diet plans and health guidelines</p>
+            <span class="action-card-arrow"><i data-lucide="arrow-right"></i></span>
+          </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="dashboard-recent anim-fade-up" style="--delay: 0.45s">
+          <div class="recent-header">
+            <h2><i data-lucide="clock"></i> Recent Activity</h2>
+            <a href="#" data-navigate="history" class="view-all-link">View All <i data-lucide="chevron-right"></i></a>
+          </div>
+          <div class="recent-list" id="dashboard-recent-list">
+            <div class="recent-empty">
+              <i data-lucide="inbox"></i>
+              <p>No checkups yet. Start your first screening!</p>
+              <button class="btn btn-primary btn-sm" data-navigate="checkup">
+                <i data-lucide="stethoscope"></i> Start Check Up
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ═══════════════════════════════════════════
+       PAGE: CHECK UP
+  ════════════════════════════════════════════ -->
+  <main id="page-checkup" class="page">
+    <section class="checkup-section">
+      <div class="container">
+        <div class="section-header anim-fade-up">
+          <span class="section-tag"><i data-lucide="stethoscope"></i> Health Check Up</span>
+          <h2>Non-Invasive Screening Dashboard</h2>
+          <p>Enter your vitals for non-invasive diabetes screening. Results are powered by on-device ML.</p>
+        </div>
+
+        <div class="checkup-card anim-fade-up" style="--delay: 0.15s">
+            <div class="checkup-toolbar">
+              <button type="button" class="btn btn-secondary btn-sm" id="fetchDataBtn">
+                <i data-lucide="cloud-download"></i> Fetch Live Sensor Data
+              </button>
+              <span class="toolbar-status connected" id="sensorStatus">
+                <i data-lucide="wifi"></i> Sensor: Connected
+              </span>
+            </div>
+
+            <form id="checkup-form" autocomplete="off" novalidate>
+              <div class="form-grid-two">
+                <!-- Height -->
+                <div class="form-group">
+                  <label for="ck-height"><i data-lucide="ruler"></i> Height (cm)</label>
+                  <input type="number" id="ck-height" name="height" placeholder="e.g. 170" min="100" max="230" required />
+                </div>
+                <!-- Weight -->
+                <div class="form-group">
+                  <label for="ck-weight"><i data-lucide="weight"></i> Weight (kg)</label>
+                  <input type="number" id="ck-weight" name="weight" placeholder="e.g. 70" min="30" max="200" required />
+                </div>
+                <!-- BMI (Auto-Calculated) -->
+                <div class="form-group">
+                  <label for="ck-bmi"><i data-lucide="activity"></i> Body Mass Index (BMI)</label>
+                  <div class="bmi-display">
+                    <input type="text" id="ck-bmi" name="bmi" readonly placeholder="Auto-calculated" />
+                    <span class="bmi-badge" id="bmi-badge">—</span>
+                  </div>
+                </div>
+                <!-- Age -->
+                <div class="form-group">
+                  <label for="ck-age"><i data-lucide="cake"></i> Age (Years)</label>
+                  <input type="number" id="ck-age" name="age" placeholder="e.g. 35" min="1" max="120" required />
+                </div>
+                <!-- Acetone Level -->
+                <div class="form-group">
+                  <label for="ck-acetone">
+                    <i data-lucide="flask-conical"></i> Acetone Level (ppm)
+                    <span class="info-badge" title="Exhaled breath acetone (>1.8 ppm) is a documented VOC biomarker linked to elevated blood glucose."><i data-lucide="info"></i></span>
+                  </label>
+                  <input type="number" id="acetone" name="acetone" placeholder="e.g. 1.2" min="0.1" max="10.0" step="0.1" required />
+                </div>
+                <!-- Temperature -->
+                <div class="form-group">
+                  <label for="ck-temp"><i data-lucide="thermometer"></i> Temperature (°C)</label>
+                  <input type="number" id="temperature" name="temperature" placeholder="e.g. 36.6" min="15" max="45" required />
+                </div>
+                <!-- Humidity -->
+                <div class="form-group">
+                  <label for="ck-humidity"><i data-lucide="droplets"></i> Humidity (%)</label>
+                  <input type="number" id="humidity" name="humidity" placeholder="e.g. 55" min="10" max="95" required />
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-lg btn-full" id="predict-btn">
+                <i data-lucide="scan-line"></i> Run Check Up / Predict
+              </button>
+            </form>
+          </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ═══════════════════════════════════════════
+       PAGE: PATIENT DATA / PROFILE
+  ════════════════════════════════════════════ -->
+  <main id="page-patient-data" class="page">
+    <section class="patient-data-section">
+      <div class="container">
+        <div class="section-header anim-fade-up">
+          <span class="section-tag"><i data-lucide="user-cog"></i> My Profile</span>
+          <h2>Patient Personal Data</h2>
+          <p>Your registered health profile information</p>
+        </div>
+
+        <div class="patient-profile-card anim-fade-up" style="--delay: 0.15s">
+          <div class="profile-header">
+            <div class="profile-avatar" id="profile-avatar">
+              <span id="profile-avatar-letter"><i data-lucide="user"></i></span>
+            </div>
+            <div class="profile-header-info">
+              <h2 id="profile-name">Patient Name</h2>
+              <span class="profile-id" id="profile-id">PAT-000000</span>
+            </div>
+          </div>
+
+          <div class="profile-details-grid">
+            <div class="profile-detail-card">
+              <div class="detail-icon"><i data-lucide="mail"></i></div>
+              <div class="detail-info">
+                <span class="detail-label">Email</span>
+                <span class="detail-value" id="profile-email">—</span>
+              </div>
+            </div>
+            <div class="profile-detail-card">
+              <div class="detail-icon"><i data-lucide="phone"></i></div>
+              <div class="detail-info">
+                <span class="detail-label">Contact</span>
+                <span class="detail-value" id="profile-contact">—</span>
+              </div>
+            </div>
+            <div class="profile-detail-card">
+              <div class="detail-icon"><i data-lucide="calendar"></i></div>
+              <div class="detail-info">
+                <span class="detail-label">Date of Birth</span>
+                <span class="detail-value" id="profile-dob">—</span>
+              </div>
+            </div>
+            <div class="profile-detail-card">
+              <div class="detail-icon"><i data-lucide="droplets"></i></div>
+              <div class="detail-info">
+                <span class="detail-label">Blood Group</span>
+                <span class="detail-value" id="profile-blood">—</span>
+              </div>
+            </div>
+            <div class="profile-detail-card full-width">
+              <div class="detail-icon"><i data-lucide="map-pin"></i></div>
+              <div class="detail-info">
+                <span class="detail-label">Address</span>
+                <span class="detail-value" id="profile-address">—</span>
+              </div>
+            </div>
+            <div class="profile-detail-card">
+              <div class="detail-icon"><i data-lucide="user-check"></i></div>
+              <div class="detail-info">
+                <span class="detail-label">Emergency Contact</span>
+                <span class="detail-value" id="profile-emergency-name">—</span>
+              </div>
+            </div>
+            <div class="profile-detail-card">
+              <div class="detail-icon"><i data-lucide="phone-call"></i></div>
+              <div class="detail-info">
+                <span class="detail-label">Emergency Phone</span>
+                <span class="detail-value" id="profile-emergency-phone">—</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ═══════════════════════════════════════════
+       PAGE: PATIENT HISTORY
+  ════════════════════════════════════════════ -->
+  <main id="page-history" class="page">
+    <section class="history-section">
+      <div class="container">
+        <div class="section-header anim-fade-up">
+          <span class="section-tag"><i data-lucide="history"></i> Patient History</span>
+          <h2>Checkup History &amp; Records</h2>
+          <p>All your past screenings and diagnostic results in one place</p>
+        </div>
+
+        <!-- History Summary Bar -->
+        <div class="history-summary anim-fade-up" style="--delay: 0.1s">
+          <div class="history-summary-item">
+            <i data-lucide="file-text"></i>
+            <span>Total Records: <strong id="history-total">0</strong></span>
+          </div>
+          <div class="history-summary-item healthy">
+            <i data-lucide="check-circle-2"></i>
+            <span>Healthy: <strong id="history-healthy">0</strong></span>
+          </div>
+          <div class="history-summary-item risk">
+            <i data-lucide="alert-triangle"></i>
+            <span>At Risk: <strong id="history-risk">0</strong></span>
+          </div>
+          <button class="btn btn-secondary btn-sm" id="clear-history-btn">
+            <i data-lucide="trash-2"></i> Clear History
+          </button>
+        </div>
+
+        <!-- History Records -->
+        <div class="history-records anim-fade-up" style="--delay: 0.2s" id="history-records-container">
+          <div class="history-empty" id="history-empty-state">
+            <div class="history-empty-icon"><i data-lucide="clipboard-x"></i></div>
+            <h3>No checkup history recorded yet.</h3>
+            <p>Complete your first breath test in the Checkup tab.</p>
+            <button class="btn btn-primary" data-navigate="checkup">
+              <i data-lucide="stethoscope"></i> Start Your First Checkup
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ═══════════════════════════════════════════
+       PAGE: DIET & PRECAUTIONS
+  ════════════════════════════════════════════ -->
+  <main id="page-diet" class="page">
+    <section class="diet-section">
+      <div class="container">
+        <div class="section-header anim-fade-up">
+          <span class="section-tag"><i data-lucide="apple"></i> Post-Diagnosis Guide</span>
+          <h2>Diet Chart &amp; Medical Precautions</h2>
+          <p>Evidence-based guidelines for managing and preventing diabetes through lifestyle changes.</p>
+        </div>
+
+        <div class="diet-grid">
+          <!-- Precautions Card -->
+          <div class="diet-card anim-fade-up" style="--delay: 0.1s">
+            <div class="diet-card-header precaution-header">
+              <i data-lucide="shield-alert"></i>
+              <h3>Medical Precautions</h3>
+            </div>
+            <div class="diet-card-body">
+              <ul class="precaution-list">
+                <li>
+                  <div class="precaution-icon"><i data-lucide="droplets"></i></div>
+                  <div>
+                    <strong>Stay Hydrated</strong>
+                    <p>Drink at least 8-10 glasses (2-3 liters) of water daily. Avoid sugary drinks, sodas, and packaged juices. Opt for herbal teas and infused water.</p>
+                  </div>
+                </li>
+                <li>
+                  <div class="precaution-icon"><i data-lucide="footprints"></i></div>
+                  <div>
+                    <strong>Regular Physical Activity</strong>
+                    <p>Engage in at least 30 minutes of moderate exercise daily — brisk walking, cycling, or yoga. This helps regulate blood sugar levels.</p>
+                  </div>
+                </li>
+                <li>
+                  <div class="precaution-icon"><i data-lucide="clock"></i></div>
+                  <div>
+                    <strong>Scheduled Breath Monitoring</strong>
+                    <p>Use the BreathSense AI system every 2 weeks for trend monitoring. Track acetone levels over time for early anomaly detection.</p>
+                  </div>
+                </li>
+                <li>
+                  <div class="precaution-icon"><i data-lucide="stethoscope"></i></div>
+                  <div>
+                    <strong>Doctor Consultation Reminders</strong>
+                    <p>Schedule an endocrinologist visit within 7 days of a positive detection. Follow up every 3 months for HbA1c and fasting glucose tests.</p>
+                  </div>
+                </li>
+                <li>
+                  <div class="precaution-icon"><i data-lucide="moon"></i></div>
+                  <div>
+                    <strong>Sleep &amp; Stress Management</strong>
+                    <p>Aim for 7-8 hours of quality sleep. Practice mindfulness or meditation to reduce cortisol, which directly impacts blood sugar.</p>
+                  </div>
+                </li>
+                <li>
+                  <div class="precaution-icon"><i data-lucide="cigarette-off"></i></div>
+                  <div>
+                    <strong>Avoid Smoking &amp; Alcohol</strong>
+                    <p>Smoking increases insulin resistance. Limit alcohol consumption as it can cause unpredictable blood sugar spikes and drops.</p>
+                  </div>
+                </li>
+                <li>
+                  <div class="precaution-icon"><i data-lucide="pill"></i></div>
+                  <div>
+                    <strong>Medication Adherence</strong>
+                    <p>If prescribed medication, take it on time without skipping doses. Use reminders or medication tracking apps.</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Diet Chart Card -->
+          <div class="diet-card anim-fade-up" style="--delay: 0.25s">
+            <div class="diet-card-header diet-header">
+              <i data-lucide="utensils-crossed"></i>
+              <h3>Personalized Diet Chart</h3>
+            </div>
+            <div class="diet-card-body">
+              <p class="diet-intro">A structured daily meal plan focusing on <strong>low-glycemic, high-fiber</strong> foods suitable for diabetic management and prevention.</p>
+              <div class="meal-table-wrapper">
+                <table class="meal-table">
+                  <thead>
+                    <tr>
+                      <th>Meal</th>
+                      <th>Time</th>
+                      <th>Recommended Foods</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><span class="meal-badge breakfast"><i data-lucide="sun"></i> Breakfast</span></td>
+                      <td>7:00 – 8:00 AM</td>
+                      <td>
+                        <ul class="food-list">
+                          <li>Multigrain or oats porridge with nuts &amp; seeds</li>
+                          <li>Boiled eggs (2) or paneer scramble</li>
+                          <li>Green tea or black coffee (unsweetened)</li>
+                          <li>1 small seasonal fruit (apple, pear, or berries)</li>
+                        </ul>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><span class="meal-badge mid-morning"><i data-lucide="cloud-sun"></i> Mid-Morning</span></td>
+                      <td>10:00 – 10:30 AM</td>
+                      <td>
+                        <ul class="food-list">
+                          <li>A handful of almonds or walnuts (8-10 pieces)</li>
+                          <li>Buttermilk (chaas) or coconut water</li>
+                          <li>1 small cucumber or carrot sticks</li>
+                        </ul>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><span class="meal-badge lunch"><i data-lucide="sun-medium"></i> Lunch</span></td>
+                      <td>12:30 – 1:30 PM</td>
+                      <td>
+                        <ul class="food-list">
+                          <li>2 multigrain or bajra rotis</li>
+                          <li>1 bowl dal (moong/masoor) or grilled chicken/fish</li>
+                          <li>1 bowl mixed vegetable sabzi (non-starchy)</li>
+                          <li>Fresh salad with lemon dressing</li>
+                          <li>1 small bowl of curd (unsweetened)</li>
+                        </ul>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><span class="meal-badge evening"><i data-lucide="sunset"></i> Evening Snack</span></td>
+                      <td>4:00 – 4:30 PM</td>
+                      <td>
+                        <ul class="food-list">
+                          <li>Roasted chana (chickpeas) or makhana (fox nuts)</li>
+                          <li>Herbal tea or green tea (no sugar)</li>
+                          <li>Sprout salad with lemon and chaat masala</li>
+                        </ul>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><span class="meal-badge dinner"><i data-lucide="moon-star"></i> Dinner</span></td>
+                      <td>7:00 – 8:00 PM</td>
+                      <td>
+                        <ul class="food-list">
+                          <li>1 multigrain roti or small portion of brown rice</li>
+                          <li>Grilled paneer / tofu / lean protein</li>
+                          <li>Light soup (tomato, spinach, or mixed veg)</li>
+                          <li>Steamed or sautéed vegetables</li>
+                          <li>1 glass warm turmeric milk before bed</li>
+                        </ul>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="diet-tips">
+                <h4><i data-lucide="lightbulb"></i> Key Dietary Tips</h4>
+                <div class="tips-grid">
+                  <div class="tip-item">
+                    <i data-lucide="x-circle"></i>
+                    <span><strong>Avoid:</strong> White rice, white bread, sugary snacks, fried foods, processed meats, and soft drinks.</span>
+                  </div>
+                  <div class="tip-item">
+                    <i data-lucide="check-circle-2"></i>
+                    <span><strong>Prefer:</strong> Whole grains, leafy greens, lean proteins, healthy fats (olive oil, nuts), and low-GI fruits.</span>
+                  </div>
+                  <div class="tip-item">
+                    <i data-lucide="timer"></i>
+                    <span><strong>Eat on Time:</strong> Maintain consistent meal timings. Never skip meals — especially breakfast.</span>
+                  </div>
+                  <div class="tip-item">
+                    <i data-lucide="scale"></i>
+                    <span><strong>Portion Control:</strong> Use smaller plates. Fill half with vegetables, a quarter with protein, and a quarter with whole grains.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ═══════════════════════════════════════════
+       PREDICTION RESULT MODAL
+  ════════════════════════════════════════════ -->
+  <div id="result-modal" class="modal-overlay">
+    <div class="modal-content">
+      <button class="modal-close" id="modal-close-btn" aria-label="Close result">
+        <i data-lucide="x"></i>
+      </button>
+
+      <!-- Loading State -->
+      <div id="modal-loading" class="modal-state modal-loading">
+        <div class="loading-spinner">
+          <div class="spinner-ring"></div>
+          <i data-lucide="brain-circuit" class="spinner-icon"></i>
+        </div>
+        <h3>Analyzing Breath Data…</h3>
+        <p>Running SVM classification on your inputs</p>
+      </div>
+
+      <!-- Result State -->
+      <div id="modal-result" class="modal-state modal-result" style="display:none">
+        <div id="result-icon" class="result-icon"></div>
+        <h2 id="result-title"></h2>
+        <p id="result-desc" class="result-desc"></p>
+
+        <div class="result-data-grid" id="result-data-grid">
+          <!-- Populated by JS -->
+        </div>
+
+        <div id="result-actions" class="result-actions">
+          <button class="btn btn-primary btn-lg" id="save-result-btn">
+            <i data-lucide="save"></i> Save to History
+          </button>
+          <button class="btn btn-secondary btn-lg" data-navigate="diet" id="view-diet-btn" style="display:none">
+            <i data-lucide="apple"></i> View Diet &amp; Precautions
+          </button>
+          <button class="btn btn-secondary btn-lg" id="new-checkup-btn">
+            <i data-lucide="rotate-ccw"></i> New Check Up
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="app-footer" style="text-align: center; padding: 20px; font-size: 0.85rem; color: #888; border-top: 1px solid #eaeaea; margin-top: 40px;">
+    <p>Research prototype for screening demonstration purposes only. Not intended to replace standard clinical blood glucose or HbA1c diagnostic testing.</p>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js?v=9"></script>
+  <script type="module" src="firebase-config.js?v=4"></script>
+  <script type="module" src="register.js?v=4"></script>
+  <script type="module" src="login.js?v=4"></script>
+  <script type="module" src="profile.js?v=4"></script>
+</body>
+</html>

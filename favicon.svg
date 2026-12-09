@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="100%" height="100%">
+  <defs>
+    <!-- Soft ambient shadow under badge -->
+    <filter id="badge-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#E8594E" flood-opacity="0.22" />
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000000" flood-opacity="0.08" />
+    </filter>
+  </defs>
+
+  <!-- Outer Circular Badge -->
+  <circle
+    cx="128"
+    cy="128"
+    r="104"
+    fill="#F7F1EB"
+    stroke="#FA6658"
+    stroke-width="16"
+    filter="url(#badge-shadow)"
+  />
+
+  <!-- Heart Shape -->
+  <path
+    d="M 128,110
+       C 118,94 100,84 82,90
+       C 64,96 54,115 59,134
+       C 66,156 96,182 128,202
+       C 160,182 190,156 197,134
+       C 202,115 192,96 174,90
+       C 156,84 138,94 128,110 Z"
+    fill="none"
+    stroke="#FA6658"
+    stroke-width="12"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- ECG / Pulse Waveform -->
+  <!-- Flat from outside heart, peak 1, valley below baseline, taller peak 2, baseline to right wall -->
+  <path
+    d="M 44,136
+       L 104,136
+       L 118,118
+       L 130,154
+       L 142,106
+       L 155,136
+       L 194,136"
+    fill="none"
+    stroke="#FA6658"
+    stroke-width="12"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- 4 Curving Dots in Upper-Right Lobe -->
+  <circle cx="152" cy="103" r="4.2" fill="#FA6658" />
+  <circle cx="164" cy="98" r="5.0" fill="#FA6658" />
+  <circle cx="176" cy="104" r="5.0" fill="#FA6658" />
+  <circle cx="182" cy="117" r="4.2" fill="#FA6658" />
+</svg>

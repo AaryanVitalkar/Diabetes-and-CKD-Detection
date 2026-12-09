@@ -1,0 +1,15 @@
+# Local secrets and credentials
+config.js
+secrets.js
+firebase-config.js
+.env
+.env.*
+
+# Firebase CLI local cache & project alias
+.firebase/
+.firebaserc
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.vscode/
